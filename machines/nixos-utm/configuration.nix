@@ -1,12 +1,5 @@
 { pkgs, user, ... }:
 
-let
-  displayProfile = pkgs.writeText "utm-kanshi.conf" ''
-    profile {
-      output * scale 1
-    }
-  '';
-in
 {
   imports = [
     ../../modules/dev-vm.nix
@@ -34,21 +27,34 @@ in
 
   environment.systemPackages = [ pkgs.dix ];
 
+  systemd.defaultUnit = "multi-user.target";
+  services.getty.autologinUser = user;
+
+  /* Graphical UTM console
   services.spice-vdagentd.enable = true;
   services.cage = {
     enable = true;
     inherit user;
-    program = pkgs.writeShellScript "utm-terminal" ''
-      ${pkgs.kanshi}/bin/kanshi -c ${displayProfile} &
-      spice-vdagent
+    program =
+      let
+        displayProfile = pkgs.writeText "utm-kanshi.conf" ''
+          profile {
+            output * scale 1
+          }
+        '';
+      in
+      pkgs.writeShellScript "utm-terminal" ''
+        ${pkgs.kanshi}/bin/kanshi -c ${displayProfile} &
+        spice-vdagent
 
-      while true; do
-        # Scale inside Ghostty so Cage displays the Xwayland surface pixel-for-pixel.
-        GDK_BACKEND=x11 GDK_SCALE=2 ghostty --working-directory="$HOME" \
-          --gtk-single-instance=false --quit-after-last-window-closed=true
-        sleep 1
-      done
-    '';
+        while true; do
+          # For native Wayland, use ${pkgs.foot}/bin/foot in place of Ghostty.
+          # Scale inside Ghostty so Cage displays the Xwayland surface pixel-for-pixel.
+          GDK_BACKEND=x11 GDK_SCALE=2 ghostty --working-directory="$HOME" \
+            --gtk-single-instance=false --quit-after-last-window-closed=true
+          sleep 1
+        done
+      '';
   };
   systemd.services.cage-tty1 = {
     path = [ pkgs.spice-vdagent pkgs.ghostty ];
@@ -60,6 +66,7 @@ in
       bind ctrl-d delete-char
     end
   '';
+  */
 
   nixpkgs.config.allowUnsupportedSystem = true;
 }
