@@ -147,11 +147,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795622505,
-        "narHash": "sha256-kmD7zYcQRRorm6VtrkH4CrsI26Xe9LuEVFw4g5wUtcY=",
+        "lastModified": 1795625382,
+        "narHash": "sha256-qs1oDcUnliHrXGb7I9UkiF9q2yxX39FmLlKQyTYLVNA=",
         "owner": "AvengeMedia",
         "repo": "DankMaterialShell",
-        "rev": "b51f21f77d69480e6af704e00483ff9be0cd466f",
+        "rev": "4fb1d184776dbf6060bdc049c1532cdd0da2b87c",
         "type": "github"
       },
       "original": {
@@ -163,11 +163,11 @@
     "dank-qml-common": {
       "flake": false,
       "locked": {
-        "lastModified": 1795619703,
-        "narHash": "sha256-5cX5yD80tB4v4CCksZoApJ5JxeM7SoG77D6MRSgSTxw=",
+        "lastModified": 1795625362,
+        "narHash": "sha256-i8eUaVSUEbvkTvW9yLPtOsKQZO5s3khXszAg+sEDiKw=",
         "owner": "duxlabs-dev",
         "repo": "dux-qml-common",
-        "rev": "b04d8bd26b6e61d92c1284d05b9e5410b9c3c0ea",
+        "rev": "440a066dbd68ac9a9be0de7134679e304b30d6ca",
         "type": "github"
       },
       "original": {
@@ -210,11 +210,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795612440,
-        "narHash": "sha256-NKf5a28r5xsuokAEcSJGmk7xUkHmVZDUHm8vWK+VwMU=",
+        "lastModified": 1795626624,
+        "narHash": "sha256-870gkyHTOoRjcmyyW7ieS+OD/HClNuQrQin7QY5KGC4=",
         "owner": "cachix",
         "repo": "devenv",
-        "rev": "3d7e56e3eb43f2bb55821f90057290ab98d1c810",
+        "rev": "2dee64c2fafd0cc0dc2f1bd9c0535a286202299c",
         "type": "github"
       },
       "original": {

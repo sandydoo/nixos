@@ -81,21 +81,6 @@
     {
       formatter = forEachSystem (system: nixpkgs.legacyPackages.${system}.nixfmt-tree);
 
-      devShells = forEachSystem (system: {
-        default = inputs.devenv.lib.mkShell {
-          inherit inputs;
-          pkgs = nixpkgs.legacyPackages.${system};
-          modules = [
-            {
-              git-hooks.hooks = {
-                nixfmt.enable = true;
-              };
-              cachix.pull = [ "devenv" ];
-            }
-          ];
-        };
-      });
-
       inherit (machines) nixosConfigurations darwinConfigurations;
 
       apps.aarch64-darwin.utm-install = {
