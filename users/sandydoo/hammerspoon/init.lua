@@ -5,7 +5,7 @@ hs.hotkey.bind({ "alt" }, "tab", function()
 	if app and app:bundleID() == rexBundleID then
 		app:hide()
 	else
-		hs.application.launchOrFocus("Rex Beta")
+		hs.application.launchOrFocusByBundleID(rexBundleID)
 	end
 end)
 
