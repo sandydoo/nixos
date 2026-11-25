@@ -1,3 +1,6 @@
+-- Enable the `hs` CLI. Home Manager uses it to reload this config on switch.
+require("hs.ipc")
+
 -- Toggle Rex with alt+tab
 local rexBundleID = "com.superlogical.rex"
 hs.hotkey.bind({ "alt" }, "tab", function()

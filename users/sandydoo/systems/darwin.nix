@@ -61,7 +61,17 @@ in
     unstable.container
   ];
 
-  home.file.".hammerspoon/init.lua".source = ../hammerspoon/init.lua;
+  home.file.".hammerspoon/init.lua" = {
+    source = ../hammerspoon/init.lua;
+    # Reload Hammerspoon when the config changes.
+    # Defer the reload so that the IPC call returns before Lua restarts.
+    onChange = ''
+      hs=/Applications/Hammerspoon.app/Contents/Frameworks/hs/hs
+      if [ -x "$hs" ] && /usr/bin/pgrep -xq Hammerspoon; then
+        run "$hs" -q -t 2 -c 'hs.timer.doAfter(0.1, hs.reload)' || true
+      fi
+    '';
+  };
 
   home.sessionVariables = {
     VOLTA_HOME = "$HOME/.volta";
