@@ -32,6 +32,7 @@ in
         system = "aarch64-linux";
         user = "sandydoo";
         modules = [
+          ../modules/niri
           ../modules/tailscale.nix
         ];
       };

@@ -25,48 +25,21 @@
     allowAnonymous = true;
   };
 
-  environment.systemPackages = [ pkgs.dix ];
+  environment.systemPackages = [
+    pkgs.dix
+    # niri's default config binds Mod+T to alacritty and Mod+D to fuzzel.
+    pkgs.alacritty
+    pkgs.fuzzel
+  ];
 
-  systemd.defaultUnit = "multi-user.target";
+  # The UTM virtio-gpu offers only Venus. Stock Mesa then falls back to llvmpipe
+  # for OpenGL, and this patch makes the loader pick Zink on Venus.
+  hardware.graphics.package = pkgs.mesa.overrideAttrs (old: {
+    patches = old.patches ++ [ ./mesa-virtio-gpu-zink.patch ];
+  });
+
   services.getty.autologinUser = user;
-
-  /* Graphical UTM console
   services.spice-vdagentd.enable = true;
-  services.cage = {
-    enable = true;
-    inherit user;
-    program =
-      let
-        displayProfile = pkgs.writeText "utm-kanshi.conf" ''
-          profile {
-            output * scale 1
-          }
-        '';
-      in
-      pkgs.writeShellScript "utm-terminal" ''
-        ${pkgs.kanshi}/bin/kanshi -c ${displayProfile} &
-        spice-vdagent
-
-        while true; do
-          # For native Wayland, use ${pkgs.foot}/bin/foot in place of Ghostty.
-          # Scale inside Ghostty so Cage displays the Xwayland surface pixel-for-pixel.
-          GDK_BACKEND=x11 GDK_SCALE=2 ghostty --working-directory="$HOME" \
-            --gtk-single-instance=false --quit-after-last-window-closed=true
-          sleep 1
-        done
-      '';
-  };
-  systemd.services.cage-tty1 = {
-    path = [ pkgs.spice-vdagent pkgs.ghostty ];
-    serviceConfig.Restart = "always";
-  };
-
-  home-manager.users.${user}.programs.fish.interactiveShellInit = ''
-    if test "$TERM_PROGRAM" = ghostty
-      bind ctrl-d delete-char
-    end
-  '';
-  */
 
   nixpkgs.config.allowUnsupportedSystem = true;
 }

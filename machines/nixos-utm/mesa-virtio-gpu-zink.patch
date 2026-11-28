@@ -1,0 +1,64 @@
+diff --git a/src/loader/loader.c b/src/loader/loader.c
+index babf20a5dc3..3b6e5cb1891 100644
+--- a/src/loader/loader.c
++++ b/src/loader/loader.c
+@@ -55,6 +55,7 @@
+ #include "git_sha1.h"
+ 
+ #include "drm-uapi/nouveau_drm.h"
++#include "drm-uapi/virtgpu_drm.h"
+ 
+ #define MAX_DRM_DEVICES 64
+ 
+@@ -208,6 +209,31 @@ nouveau_zink_predicate(int fd, const char *driver)
+ #endif
+ }
+ 
++/* A virtio-gpu device that offers Venus but no VirGL and no native context
++ * has no Gallium driver of its own, so GL must go through Zink on Venus.
++ */
++bool
++virtio_gpu_zink_predicate(int fd, const char *driver)
++{
++#ifndef HAVE_LIBDRM
++   return false;
++#else
++   uint64_t capset_ids = 0;
++   struct drm_virtgpu_getparam param = {
++      .param = VIRTGPU_PARAM_SUPPORTED_CAPSET_IDs,
++      .value = (uintptr_t)&capset_ids,
++   };
++   if (drmIoctl(fd, DRM_IOCTL_VIRTGPU_GETPARAM, &param))
++      return false;
++
++   const uint64_t own_driver_capsets = (1ull << VIRTGPU_DRM_CAPSET_VIRGL) |
++                                       (1ull << VIRTGPU_DRM_CAPSET_VIRGL2) |
++                                       (1ull << VIRTGPU_DRM_CAPSET_DRM);
++   return (capset_ids & (1ull << VIRTGPU_DRM_CAPSET_VENUS)) &&
++          !(capset_ids & own_driver_capsets);
++#endif
++}
++
+ 
+ /**
+  * Goes through all the platform devices whose driver is on the given list and
+diff --git a/src/loader/pci_id_driver_map.h b/src/loader/pci_id_driver_map.h
+index 38c9b97f45b..deb0ed78cbf 100644
+--- a/src/loader/pci_id_driver_map.h
++++ b/src/loader/pci_id_driver_map.h
+@@ -47,6 +47,7 @@ static const int vmwgfx_chip_ids[] = {
+ bool amd_predicate(int fd, const char *driver);
+ bool iris_predicate(int fd, const char *driver);
+ bool nouveau_zink_predicate(int fd, const char *driver);
++bool virtio_gpu_zink_predicate(int fd, const char *driver);
+ 
+ static const struct {
+    int vendor_id;
+@@ -63,6 +64,7 @@ static const struct {
+    { 0x1002, "radeonsi", NULL, -1, amd_predicate },
+    { 0x10de, "nouveau", NULL, -1, nouveau_zink_predicate },
+    { 0x10de, "zink", NULL, -1, nouveau_zink_predicate },
++   { 0x1af4, "zink", virtio_gpu_chip_ids, ARRAY_SIZE(virtio_gpu_chip_ids), virtio_gpu_zink_predicate },
+    { 0x1af4, "virtio_gpu", virtio_gpu_chip_ids, ARRAY_SIZE(virtio_gpu_chip_ids) },
+    { 0x15ad, "vmwgfx", vmwgfx_chip_ids, ARRAY_SIZE(vmwgfx_chip_ids) },
+ };
