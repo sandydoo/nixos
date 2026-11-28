@@ -10,12 +10,11 @@
 {
   imports = [ inputs.niri.nixosModules.niri ];
 
-  nixpkgs.overlays = [ inputs.niri.overlays.niri ];
-
   niri-flake.cache.enable = false;
 
   programs.niri.enable = true;
-  programs.niri.package = pkgs.niri-unstable;
+  # niri-flake's packages need libdisplay-info 0.2, which nixpkgs no longer has.
+  programs.niri.package = pkgs.niri;
 
   services.greetd = {
     enable = true;
