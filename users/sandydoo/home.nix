@@ -26,8 +26,9 @@
     helix
 
     # Neovim
-    lua # Required by luarocks
-    luarocks # Lua package manager (required by lazy.nvim)
+    # lazy.nvim builds rocks against Lua 5.1, the version that Neovim embeds.
+    lua5_1
+    lua51Packages.luarocks
     latest.lua-language-server
 
     # To auto-install tree-sitter parsers
