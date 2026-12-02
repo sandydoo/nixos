@@ -9,6 +9,7 @@
 
   home.packages = with pkgs; [
     # Development
+    gcc # nvim-treesitter compiles parsers with `cc`
     binutils
     gdb
     strace
