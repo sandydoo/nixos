@@ -26,7 +26,6 @@
   };
 
   environment.systemPackages = [
-    pkgs.dix
     # niri's default config binds Mod+T to alacritty and Mod+D to fuzzel.
     pkgs.alacritty
     pkgs.fuzzel

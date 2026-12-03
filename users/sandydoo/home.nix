@@ -59,6 +59,7 @@
     nixfmt # Nix formatter
     nix-prefetch
     nix-output-monitor # Monitor Nix build outputs
+    dix # Generation diff
 
     # Git
     git-lfs
