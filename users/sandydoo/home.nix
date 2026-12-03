@@ -277,9 +277,12 @@
         };
       })
       {
-        "github" = {
+        "github github.com" = {
           HostName = "github.com";
           User = "git";
+          # ssh does not try this key by default, because the file name is
+          # not a standard one such as id_ed25519.
+          IdentityFile = "~/.ssh/id_hey@sandydoo.me";
         };
 
         "*" = {

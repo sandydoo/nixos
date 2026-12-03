@@ -6,6 +6,7 @@
   unstable,
   stable,
   isLinux,
+  user,
   ...
 }:
 
@@ -170,6 +171,26 @@
   programs.mosh.enable = true;
   programs.fish.enable = true;
   programs._1password.enable = true;
+
+  # A live forwarded agent has priority. Without one, shells use the local agent.
+  programs.ssh.startAgent = true;
+  services.gnome.gcr-ssh-agent.enable = false;
+  # Keep the user's systemd manager, and with it the agent, running for
+  # shells that system services such as rex start without a login session.
+  users.users.${user}.linger = true;
+  # startAgent sets SSH_AUTH_SOCK only when it is empty and XDG_RUNTIME_DIR is
+  # set. Shells that rex starts have no XDG_RUNTIME_DIR. Shells can also keep
+  # a forwarded socket that went away with its SSH session.
+  environment.extraInit = ''
+    if [ ! -S "''${SSH_AUTH_SOCK:-}" ] && [ -S "/run/user/$(id -u)/ssh-agent" ]; then
+      export SSH_AUTH_SOCK="/run/user/$(id -u)/ssh-agent"
+    fi
+  '';
+  programs.fish.shellInit = ''
+    if not test -S "$SSH_AUTH_SOCK"; and test -S /run/user/(id -u)/ssh-agent
+      set -gx SSH_AUTH_SOCK /run/user/(id -u)/ssh-agent
+    end
+  '';
 
   virtualisation.docker.enable = true;
 
