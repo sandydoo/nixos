@@ -1,4 +1,10 @@
-{ inputs, lib, modulesPath, pkgs, ... }:
+{
+  inputs,
+  lib,
+  modulesPath,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
@@ -44,6 +50,9 @@
   programs.fish.enable = true;
   services.openssh.enable = true;
   services.openssh.settings.PasswordAuthentication = false;
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   system.stateVersion = "26.05";
 }

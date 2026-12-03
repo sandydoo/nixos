@@ -7,10 +7,11 @@
 }:
 
 let
-  ffmpeg =
-    (pkgs.ffmpeg-full.override {
+  ffmpeg = (
+    pkgs.ffmpeg-full.override {
       withUnfree = true;
-    });
+    }
+  );
 
   pinentry-custom = pkgs.writeShellScriptBin "pinentry-custom" ''
     pinentry=${lib.getExe pkgs.pinentry-tty}

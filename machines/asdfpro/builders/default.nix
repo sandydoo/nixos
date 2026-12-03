@@ -30,9 +30,15 @@ let
       (builder: {
         inherit (builder) hostName sshUser;
       })
-      (builtins.filter (
-        builder: builtins.elem builder.protocol [ "ssh" "ssh-ng" ]
-      ) config.nix.buildMachines)
+      (
+        builtins.filter (
+          builder:
+          builtins.elem builder.protocol [
+            "ssh"
+            "ssh-ng"
+          ]
+        ) config.nix.buildMachines
+      )
   );
 in
 {
@@ -40,21 +46,27 @@ in
   nix.settings.builders-use-substitutes = true;
 
   nix.buildMachines = [
-    (utmBuilder // {
-      maxJobs = 4;
-      supportedFeatures = [
-        "kvm"
-        "benchmark"
-        "big-parallel"
-        "nixos-test"
-      ];
-      systems = [ "aarch64-linux" ];
-    })
-    (utmBuilder // {
-      maxJobs = 2;
-      supportedFeatures = [ "big-parallel" ];
-      systems = [ "x86_64-linux" ];
-    })
+    (
+      utmBuilder
+      // {
+        maxJobs = 4;
+        supportedFeatures = [
+          "kvm"
+          "benchmark"
+          "big-parallel"
+          "nixos-test"
+        ];
+        systems = [ "aarch64-linux" ];
+      }
+    )
+    (
+      utmBuilder
+      // {
+        maxJobs = 2;
+        supportedFeatures = [ "big-parallel" ];
+        systems = [ "x86_64-linux" ];
+      }
+    )
     {
       hostName = "nixos-x86";
       sshUser = "remotebuilder";
@@ -83,7 +95,9 @@ in
   programs.ssh.extraConfig = lib.concatMapStringsSep "\n" (
     builder:
     let
-      match = "host ${builder.hostName}" + lib.optionalString (builder.sshUser != null) " user ${builder.sshUser}";
+      match =
+        "host ${builder.hostName}"
+        + lib.optionalString (builder.sshUser != null) " user ${builder.sshUser}";
     in
     ''
       Match ${match} exec "${builderDown}/bin/nix-builder-down %h"
