@@ -15,10 +15,7 @@ name:
 let
   inherit (inputs.nixpkgs) lib;
 
-  isDarwin = builtins.elem system [
-    "aarch64-darwin"
-    "x86_64-darwin"
-  ];
+  isDarwin = system == "aarch64-darwin";
   isLinux = !isDarwin;
 
   nixpkgsInput = if isDarwin then inputs.nixpkgs-darwin else inputs.nixpkgs;

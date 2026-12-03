@@ -18,10 +18,6 @@ let
       asset = "hunkdiff-linux-arm64";
       hash = "sha256-Es9KOK4d8oLe4p//5TkTTdaUPWZyU6EcI7HZ7CSfHYg=";
     };
-    "x86_64-darwin" = {
-      asset = "hunkdiff-darwin-x64";
-      hash = "sha256-0X+YESQuU2/Lw+cYDFjzBuJ+9DqtQOLovHMAiLF2yWA=";
-    };
     "aarch64-darwin" = {
       asset = "hunkdiff-darwin-arm64";
       hash = "sha256-Kld5CbR4JCvHWYK+MLwsXr+aAET8OKrZSxEat+mpkuA=";

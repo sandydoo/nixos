@@ -30,10 +30,6 @@ let
           target = "linux-aarch64";
           hash = "sha256-fqLUo+0dW4uTMx9yZmqr9uIZ3HPBeRqEq0/0pu+TSD0=";
         };
-        "x86_64-darwin" = {
-          target = "macos-x86_64";
-          hash = "sha256-4PtWoe1iCb//CCrXg0TitYR/vjEi21XfNV1bu0wqjjM=";
-        };
         "aarch64-darwin" = {
           target = "macos-aarch64";
           hash = "sha256-QmJ8uTKNGBuAqqgvZOT0BP198S+fjHIyadcgjV6nbQk=";
