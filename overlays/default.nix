@@ -1,4 +1,5 @@
 final: prev: {
+  bclm = final.callPackage ../pkgs/bclm { };
   herdr = final.callPackage ../pkgs/herdr { };
   herdr-core = final.callPackage ../pkgs/herdr { component = "core"; };
   hunk = final.callPackage ../pkgs/hunk { };
