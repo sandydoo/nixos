@@ -30,6 +30,13 @@ in
 
   services.blackhole.enable = true;
 
+  programs.hex = {
+    enable = true;
+    autostart = true;
+    shortcut = "right-option";
+    model = "whisper_large_v3_turbo";
+  };
+
   environment.variables = {
     EDITOR = "nvim";
     # Fix ghostty shell integration: https://github.com/ghostty-org/ghostty/discussions/2832

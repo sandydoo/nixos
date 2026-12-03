@@ -90,6 +90,7 @@ in
       nixUser = "sandydoo";
       modules = [
         ../modules/darwin/blackhole.nix
+        ../modules/darwin/hex.nix
       ];
     };
 
@@ -99,6 +100,7 @@ in
       user = "sandydoo";
       modules = [
         ../modules/darwin/blackhole.nix
+        ../modules/darwin/hex.nix
       ];
     };
   };
