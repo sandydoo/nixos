@@ -56,6 +56,7 @@ in
     pkgs.chromaprint # fpcalc audio fingerprinting CLI
     pkgs.macmon # Monitor macOS system stats
     pkgs.xdr-boost # Boost XDR display brightness to 1600 nits
+    pkgs.openssh # Apple's OpenSSH does not read ssh-mldsa44-ed25519 keys
 
     # Apple containers
     unstable.container
