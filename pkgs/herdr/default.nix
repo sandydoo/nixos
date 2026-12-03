@@ -20,41 +20,41 @@ let
   releases = {
     core = {
       pname = "herdr-core";
-      version = "0.1.19";
+      version = "0.1.23";
       sources = {
         "x86_64-linux" = {
           target = "linux-x86_64";
-          hash = "sha256-Stz7Qj1S8kxcxKHizS/K0fYtKLt3h2rEcsKQgqPqpCQ=";
+          hash = "sha256-wneaGD2NrlGD4Io0krf8sk6V1domOGQoNlqISpwCBm0=";
         };
         "aarch64-linux" = {
           target = "linux-aarch64";
-          hash = "sha256-+Vw0/XF37ViAfXT+TueLs9xz6zfyHGlJYGQACiGryxA=";
+          hash = "sha256-fqLUo+0dW4uTMx9yZmqr9uIZ3HPBeRqEq0/0pu+TSD0=";
         };
         "x86_64-darwin" = {
           target = "macos-x86_64";
-          hash = "sha256-L5W+2uLKG/n5YR1hBm7zrCEcYsoIKCEy1I4oe22hTQg=";
+          hash = "sha256-4PtWoe1iCb//CCrXg0TitYR/vjEi21XfNV1bu0wqjjM=";
         };
         "aarch64-darwin" = {
           target = "macos-aarch64";
-          hash = "sha256-UzjZAK2tttJzucjpcCckfbMXnM/+3hCheTNY8W4I1oM=";
+          hash = "sha256-QmJ8uTKNGBuAqqgvZOT0BP198S+fjHIyadcgjV6nbQk=";
         };
       };
     };
     app = {
       pname = "herdr";
-      version = "0.1.14";
+      version = "0.1.20";
       sources = {
         "x86_64-linux" = {
           target = "linux-x86_64";
-          hash = "sha256-R1o4P49DnjGRqGY1tcEobOTf0tn83x58vf3Wxxdvj/M=";
+          hash = "sha256-1Supe3KzGeBFe8z5dInL6ltjb9v7+OUHMvt9F8K80tQ=";
         };
         "aarch64-linux" = {
           target = "linux-aarch64";
-          hash = "sha256-MKQxzpXBc1bv6K/tUMTq+IiNg+9FrNmqkRCU1RcH0Ac=";
+          hash = "sha256-3tJ61/weI5MqTblR9Ctrj3kZvVdHf+PL3IovaZIqb/Q=";
         };
         "aarch64-darwin" = {
           target = "macos-aarch64";
-          hash = "sha256-DabKIUIUOJyjngX99lI/1uS+QjpL59/Tm2d9aKQQ+os=";
+          hash = "sha256-G2dN7LG9S3VfntuUYwbqHqLly4WU/+zB/p8bhAc+fPs=";
         };
       };
     };
