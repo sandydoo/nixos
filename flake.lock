@@ -926,10 +926,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796317982,
-        "narHash": "sha256-QZgJHlRYQoTYh+NxVxbAzW6emxoXV+nZ6qMCozdyD6s=",
+        "lastModified": 1796326805,
+        "narHash": "sha256-F2/OBBCWdXLKe5s16eRDlCqkyZP8pWv4rUI7AsLuQ9E=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.2940.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.2949.tar.gz"
       },
       "original": {
         "type": "tarball",
