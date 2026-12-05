@@ -89,6 +89,7 @@ in
       user = "sander";
       nixUser = "sandydoo";
       modules = [
+        ../modules/darwin/airband.nix
         ../modules/darwin/blackhole.nix
         ../modules/darwin/hex.nix
       ];
@@ -99,6 +100,7 @@ in
       system = "aarch64-darwin";
       user = "sandydoo";
       modules = [
+        ../modules/darwin/airband.nix
         ../modules/darwin/blackhole.nix
         ../modules/darwin/hex.nix
       ];

@@ -30,6 +30,11 @@ in
 
   services.blackhole.enable = true;
 
+  programs.airband = {
+    enable = true;
+    autostart = true;
+  };
+
   programs.hex = {
     enable = true;
     autostart = true;

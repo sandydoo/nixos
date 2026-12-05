@@ -17,6 +17,7 @@ let
     });
 in
 final: prev: {
+  airband = final.callPackage ../pkgs/airband { };
   anomaly-hex = final.callPackage ../pkgs/anomaly-hex { };
   cargo-outdated = prev.cargo-outdated.overrideAttrs (old: {
     # Cargo's rusqlite dependency links against the system SQLite library.
