@@ -41,7 +41,6 @@ in
         system = "aarch64-linux";
         user = "sandydoo";
         modules = [
-          ../modules/sway.nix
           ../modules/tailscale.nix
         ];
       };
