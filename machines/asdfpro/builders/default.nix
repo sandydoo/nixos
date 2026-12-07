@@ -104,6 +104,10 @@ in
         ProxyCommand /usr/bin/false
       Match ${match}
         ConnectTimeout 5
+        ServerAliveInterval 5
+        ServerAliveCountMax 3
+        IdentitiesOnly yes
+        BatchMode yes
     ''
   ) sshBuilders;
 

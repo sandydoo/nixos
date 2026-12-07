@@ -135,6 +135,7 @@
     settings.AcceptEnv = [ "COLORTERM" ];
     settings.ClientAliveInterval = 60;
     settings.ClientAliveCountMax = 3;
+    settings.PerSourcePenalties = "no";
   };
 
   # Keep sshd responsive when nix-daemon saturates CPU/IO during builds.

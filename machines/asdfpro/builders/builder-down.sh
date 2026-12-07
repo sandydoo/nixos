@@ -8,7 +8,11 @@
 
 host=$1
 ttl=600
-dir=${TMPDIR:-/tmp}/nix-builder-down
+if [ "$(id -u)" -eq 0 ]; then
+  dir=/var/run/nix-builder-down
+else
+  dir=${TMPDIR:-/tmp}/nix-builder-down
+fi
 marker=$dir/$host
 
 now=$(date +%s)
@@ -20,12 +24,14 @@ if [ -r "$marker" ]; then
   fi
 fi
 
-# Use ICMP: TCP probes to port 22 trigger sshd PerSourcePenalties.
-if /sbin/ping -c 1 -t 2 -q "$host" >/dev/null 2>&1; then
+if { /sbin/ping -c 2 -t 2 -o -q "$host"; } >/dev/null 2>&1; then
   rm -f "$marker"
   exit 1
 fi
 
 mkdir -p "$dir" 2>/dev/null || exit 0
-echo "$now" > "$marker" 2>/dev/null || true
+tmp=$(mktemp "$dir/.XXXXXX" 2>/dev/null) || exit 0
+if ! { echo "$now" > "$tmp" && mv -f "$tmp" "$marker"; }; then
+  rm -f "$tmp"
+fi
 exit 0
