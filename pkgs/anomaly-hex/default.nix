@@ -11,12 +11,12 @@
 # bundle instead of a source build.
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "anomaly-hex";
-  version = "3.5.2";
+  version = "3.6.1";
 
   # The release service names each file by its SHA-256.
   src = fetchurl {
-    url = "https://anoma.ly/release/hex/files/dd95528b2b3c92f9f3ad25750d1a846803caf617ee72f38fb9b85686d871109f/Hex.zip";
-    hash = "sha256-3ZVSiys8kvnzrSV1DRqEaAPK9hfucvOPubhWhthxEJ8=";
+    url = "https://anoma.ly/release/hex/files/adc9d77c584cfe8bd7e5898b991640a1051160d0559d6d3cb776ef55b0dd4331/Hex.zip";
+    hash = "sha256-rcnXfFhM/ovX5YmLmRZAoQURYNBVnW08t3bvVbDdQzE=";
   };
 
   nativeBuildInputs = [ unzip ];
