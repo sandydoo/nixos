@@ -10,6 +10,11 @@
 
   networking.hostName = "nixos-x86";
 
+  # Trust the LAN by source, not by interface: eth0 also has a global IPv6 address.
+  networking.firewall.extraCommands = ''
+    iptables -A nixos-fw -s 10.2.0.0/24 -j nixos-fw-accept
+  '';
+
   # Boot straight into a console session.
   systemd.defaultUnit = "multi-user.target";
   services.getty.autologinUser = "sandydoo";

@@ -4,6 +4,7 @@
   imports = [
     ../../modules/dev-vm.nix
     ../../modules/datadog-agent.nix
+    ../../modules/utm-shared-network.nix
   ];
 
   machine.platform = "apple-vz";

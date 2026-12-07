@@ -5,6 +5,7 @@
   imports = [
     "${inputs.self}/machines/hardware/qemu-aarch64.nix"
     "${inputs.self}/modules/common.nix"
+    "${inputs.self}/modules/utm-shared-network.nix"
   ];
 
   boot.kernelParams = [ "video=Virtual-1:3024x1964@60" ];
@@ -29,8 +30,6 @@
     ];
   };
   networking.nameservers = [ "192.168.64.1" ];
-
-  networking.firewall.enable = false;
 
   virtualisation.libvirtd.enable = true;
   virtualisation.libvirtd.allowedBridges = [

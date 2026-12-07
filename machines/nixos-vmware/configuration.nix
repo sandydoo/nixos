@@ -12,6 +12,9 @@
 
   networking.hostName = "nixos-vmware";
 
+  # The only NIC is on the VMware Fusion host-only network.
+  networking.firewall.trustedInterfaces = [ "en+" ];
+
   # Native resolution of the host's display (MacBook Pro, asdfpro).
   boot.kernelParams = [ "video=Virtual-1:3024x1964@60" ];
 

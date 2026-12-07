@@ -7,8 +7,6 @@
     ./remote-builder.nix
   ];
 
-  networking.firewall.enable = false;
-
   virtualisation.libvirtd.allowedBridges = [
     "br0"
     "virbr0"
